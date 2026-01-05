@@ -146,5 +146,3 @@ awk '{gsub("chr","",$1); print $1,$2,$4}' t1d_lifted.bed > t1d_lifted_simple.txt
 awk 'NR==FNR {chr[$3]=$1; pos[$3]=$2; next}
 NR>FNR {if($3 in chr) {$1=chr[$3]; $2=pos[$3]} print}' \
 t1d_lifted_simple.txt t1d_base_data.txt > t1d_base_lifted_final.txt
-
-## Export file for use on RAP
